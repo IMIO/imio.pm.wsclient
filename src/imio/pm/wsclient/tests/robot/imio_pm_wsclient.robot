@@ -1,8 +1,8 @@
 *** Settings ***
-Documentation  imio.pm.wsclient keywords, built on the ui_plone${PLONE_MAJOR}.robot keywords.
+Documentation  imio.pm.wsclient keywords, built on the ui_plone6.robot keywords.
 ...            The testing layer configures the connection to the fake PloneMeeting and 2 generated
 ...            actions: "Send to PloneMeeting assembly" (action 1) and "Send to PloneGov assembly".
-Resource  ui_plone${PLONE_MAJOR}.robot
+Resource  ui_plone6.robot
 
 
 *** Variables ***

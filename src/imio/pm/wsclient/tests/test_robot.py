@@ -1,12 +1,6 @@
 # -*- coding: utf-8 -*-
-"""Robot suites of tests/robot, run with the layer of their file name.
-
-ROBOT_PLONE_MAJOR (4 or 6) selects the UI keywords: robotsuite passes the
-ROBOT_* environment variables to the suites as robot variables.
-Scenarios tagged plone4-only run on Plone 4 only.
-"""
+"""Robot suites of tests/robot, run with the layer of their file name."""
 from ..testing import ACCEPTANCE
-from importlib.metadata import version
 from plone.testing import layered
 
 import os
@@ -19,25 +13,16 @@ SUITE_LAYERS = {}
 
 
 def test_suite():
-    os.environ.setdefault(
-        "ROBOT_PLONE_MAJOR", version("Products.CMFPlone").split(".")[0]
-    )
     suite = unittest.TestSuite()
     robot_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "robot")
     for name in sorted(os.listdir(robot_dir)):
         if name.startswith("test_") and name.endswith(".robot"):
-            tests = [
-                test
-                for test in robotsuite.RobotTestSuite(os.path.join("robot", name))
-                if os.environ["ROBOT_PLONE_MAJOR"] == "4"
-                or "plone4-only" not in (test._tags or [])
-            ]
             suite.addTests(
                 [
                     layered(
-                        unittest.TestSuite(tests),
+                        robotsuite.RobotTestSuite(os.path.join("robot", name)),
                         layer=SUITE_LAYERS.get(name, ACCEPTANCE),
-                    )
+                    ),
                 ]
             )
     return suite
