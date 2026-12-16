@@ -1,9 +1,6 @@
 # -*- coding: utf-8 -*-
-try:
-    from zope.interface.interfaces import IObjectEvent
-except ImportError:
-    from zope.component.interfaces import IObjectEvent
 from zope.interface import Interface
+from zope.interface.interfaces import IObjectEvent
 from zope.publisher.interfaces.browser import IBrowserRequest
 
 
