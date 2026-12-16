@@ -47,6 +47,14 @@ class TestInstall(WS4PMClientTestCase):
             ]
             self.assertEqual(sorted(roles), ["Manager", "Member"])
 
+    def test_resources(self):
+        # still used by the CSS of plonetheme.imioapps
+        self.assertTrue(
+            self.portal.restrictedTraverse(
+                "++resource++imio.pm.wsclient.images/send_to_plonemeeting.png"
+            )
+        )
+
     def test_hidden_profiles(self):
         hidden = getUtility(INonInstallable, name="imio.pm.wsclient")
         self.assertEqual(

@@ -117,4 +117,11 @@
       name="imio.pm.wsclient.annexes_for_user_vocabulary"
     />
 
+    <!-- send_to_plonemeeting.png: background of the send button in plonetheme.imioapps (plonemeetingskin.css) -->
+    <browser:resourceDirectory
+        name="imio.pm.wsclient.images"
+        layer="imio.pm.wsclient.interfaces.IWS4PMClientLayer"
+        directory="images"
+    />
+
 </configure>
