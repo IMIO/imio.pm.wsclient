@@ -52,37 +52,37 @@ logger = logging.getLogger("imio.pm.wsclient")
 
 
 class ISendToPloneMeeting(interface.Interface):
-    meetingConfigId = schema.TextLine(title=_(u"Meeting config id"))
+    meetingConfigId = schema.TextLine(title=_("Meeting config id"))
     proposingGroup = schema.Choice(
-        title=_PM(u"PloneMeeting_label_proposingGroup"),
+        title=_PM("PloneMeeting_label_proposingGroup"),
         description=_(
-            u"Select the proposing group to use " "for the created item in PloneMeeting"
+            "Select the proposing group to use " "for the created item in PloneMeeting"
         ),
         required=True,
-        vocabulary=u"imio.pm.wsclient.proposing_groups_for_user_vocabulary",
+        vocabulary="imio.pm.wsclient.proposing_groups_for_user_vocabulary",
     )
     category = schema.Choice(
-        title=_PM(u"PloneMeeting_label_category"),
+        title=_PM("PloneMeeting_label_category"),
         description=_(
-            u"Select the category to use for the created item item in PloneMeeting"
+            "Select the category to use for the created item item in PloneMeeting"
         ),
         required=True,
-        vocabulary=u"imio.pm.wsclient.categories_for_user_vocabulary",
+        vocabulary="imio.pm.wsclient.categories_for_user_vocabulary",
     )
     preferredMeeting = schema.Choice(
-        title=_PM(u"PloneMeeting_label_preferredMeeting"),
+        title=_PM("PloneMeeting_label_preferredMeeting"),
         description=_(
-            u"Select the desired meeting date for the created " u"item in PloneMeeting"
+            "Select the desired meeting date for the created " "item in PloneMeeting"
         ),
         required=False,
-        vocabulary=u"imio.pm.wsclient.possible_meetingdates_vocabulary",
+        vocabulary="imio.pm.wsclient.possible_meetingdates_vocabulary",
     )
     annexes = schema.List(
-        title=_PM(u"annexes"),
-        description=_(u"Select the annexes to send"),
+        title=_PM("annexes"),
+        description=_("Select the annexes to send"),
         required=False,
         value_type=schema.Choice(
-            vocabulary=u"imio.pm.wsclient.annexes_for_user_vocabulary"
+            vocabulary="imio.pm.wsclient.annexes_for_user_vocabulary"
         ),
     )
 
@@ -122,7 +122,7 @@ class DisplayDataToSendProvider(ContentProviderBase):
 
             if elt == "extraAttrs":
                 res = [
-                    u"<fieldset><legend>{0}</legend>{1}</fieldset>".format(
+                    "<fieldset><legend>{0}</legend>{1}</fieldset>".format(
                         translate(
                             "PloneMeeting_label_" + extraAttr["key"],
                             domain="PloneMeeting",
@@ -132,7 +132,7 @@ class DisplayDataToSendProvider(ContentProviderBase):
                     )
                     for extraAttr in data[elt]
                 ]
-                data[elt] = u"<br />".join(res)
+                data[elt] = "<br />".join(res)
 
         if "title" not in data:
             IStatusMessage(self.request).addStatusMessage(
@@ -155,8 +155,8 @@ class SendToPloneMeetingForm(form.Form):
     contentProviders["dataToSend"] = DisplayDataToSendProvider
     # put the 'dataToSend' in last position
     contentProviders["dataToSend"].position = 3
-    label = _(u"Send to PloneMeeting")
-    description = u""
+    label = _("Send to PloneMeeting")
+    description = ""
     _finishedSent = False
     _displayErrorsInOverlay = False
 
@@ -168,7 +168,7 @@ class SendToPloneMeetingForm(form.Form):
             "form.widgets.proposingGroupId", [""]
         )[0]
         self.portal_state = getMultiAdapter(
-            (self.context, self.request), name=u"plone_portal_state"
+            (self.context, self.request), name="plone_portal_state"
         )
         self.portal = self.portal_state.portal()
         self.ws4pmSettings = getMultiAdapter(
@@ -402,7 +402,7 @@ class SendToPloneMeetingForm(form.Form):
         }
         for elt in data:
             # proposingGroup is managed apart
-            if elt == u"proposingGroup":
+            if elt == "proposingGroup":
                 continue
             if isinstance(data[elt], bytes):
                 data[elt] = data[elt].decode("utf-8")
@@ -424,7 +424,7 @@ class SendToPloneMeetingForm(form.Form):
         data["preferredMeeting"] = self.request.form.get(
             "form.widgets.preferredMeeting",
             [
-                u"",
+                "",
             ],
         )[0]
         # if preferredMeeting is '--NOVALUE--',  remove it from data to send
@@ -434,7 +434,7 @@ class SendToPloneMeetingForm(form.Form):
         data["category"] = self.request.form.get(
             "form.widgets.category",
             [
-                u"",
+                "",
             ],
         )[0]
         # if category is '--NOVALUE--', consider it empty
@@ -446,7 +446,7 @@ class SendToPloneMeetingForm(form.Form):
                 # check that the meetingConfig we want to send the item to
                 # actually use categories
                 if not self._getCategoriesVocab():
-                    data[field_name] = u""
+                    data[field_name] = ""
                 else:
                     continue
             expr = availableData["expression"]
@@ -497,7 +497,7 @@ class SendToPloneMeetingForm(form.Form):
         """Return the vocabulary used for the categories field"""
         portal = getSite()
         factory = queryUtility(
-            IVocabularyFactory, u"imio.pm.wsclient.categories_for_user_vocabulary"
+            IVocabularyFactory, "imio.pm.wsclient.categories_for_user_vocabulary"
         )
         return factory(portal)
 
@@ -505,7 +505,7 @@ class SendToPloneMeetingForm(form.Form):
         """Return the vocabulary used for the proposingGroup field"""
         portal = getSite()
         factory = queryUtility(
-            IVocabularyFactory, u"imio.pm.wsclient.proposing_groups_for_user_vocabulary"
+            IVocabularyFactory, "imio.pm.wsclient.proposing_groups_for_user_vocabulary"
         )
         return factory(portal)
 

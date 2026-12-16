@@ -22,7 +22,7 @@ class BaseDownloadFromItemView(BrowserView):
         self.context = context
         self.request = request
         portal_state = getMultiAdapter(
-            (self.context, self.request), name=u"plone_portal_state"
+            (self.context, self.request), name="plone_portal_state"
         )
         self.portal = portal_state.portal()
         self.ws4pmSettings = getMultiAdapter(

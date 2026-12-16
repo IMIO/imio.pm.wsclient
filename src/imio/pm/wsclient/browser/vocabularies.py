@@ -132,7 +132,7 @@ class proposing_groups_for_user_vocabulary(object):
         vars["meetingConfigId"] = portal.REQUEST.get("meetingConfigId")
         for field_mapping in field_mappings:
             # try to find out if a proposingGroup is forced in the configuration
-            if field_mapping[u"field_name"] == "proposingGroup":
+            if field_mapping["field_name"] == "proposingGroup":
                 try:
                     forcedProposingGroup = ws4pmsettings.renderTALExpression(
                         context, portal, field_mapping["expression"], vars
@@ -225,7 +225,7 @@ class categories_for_user_vocabulary(object):
         vars["meetingConfigId"] = meetingConfigId
         for field_mapping in field_mappings:
             # try to find out if a proposingGroup is forced in the configuration
-            if field_mapping[u"field_name"] == "category":
+            if field_mapping["field_name"] == "category":
                 try:
                     forcedCategory = ws4pmsettings.renderTALExpression(
                         context, portal, field_mapping["expression"], vars

@@ -42,20 +42,20 @@ class VocabularyTestCase(WS4PMClientTestCase):
         return [(term.value, term.title) for term in self.vocabulary(context)]
 
     def not_connected(self):
-        self.settings.pm_password = u"wrongPassword"
+        self.settings.pm_password = "wrongPassword"
         self.clean_memoize()
 
 
 class TestPmMeetingConfigIdVocabulary(VocabularyTestCase):
 
-    name = u"imio.pm.wsclient.pm_meeting_config_id_vocabulary"
+    name = "imio.pm.wsclient.pm_meeting_config_id_vocabulary"
 
     def test___call__(self):
         self.assertEqual(
             self.terms(),
             [
-                (u"plonemeeting-assembly", u"PloneMeeting assembly"),
-                (u"plonegov-assembly", u"PloneGov assembly"),
+                ("plonemeeting-assembly", "PloneMeeting assembly"),
+                ("plonegov-assembly", "PloneGov assembly"),
             ],
         )
         self.not_connected()
@@ -64,7 +64,7 @@ class TestPmMeetingConfigIdVocabulary(VocabularyTestCase):
 
 class TestPossiblePermissionsVocabulary(VocabularyTestCase):
 
-    name = u"imio.pm.wsclient.possible_permissions_vocabulary"
+    name = "imio.pm.wsclient.possible_permissions_vocabulary"
 
     def test___call__(self):
         values = [value for value, title in self.terms()]
@@ -74,51 +74,51 @@ class TestPossiblePermissionsVocabulary(VocabularyTestCase):
 
 class TestPmItemDataVocabulary(VocabularyTestCase):
 
-    name = u"imio.pm.wsclient.pm_item_data_vocabulary"
+    name = "imio.pm.wsclient.pm_item_data_vocabulary"
 
     def test___call__(self):
         values = [value for value, title in self.terms()]
-        self.assertEqual(values[:3], [u"annexes", u"associatedGroups", u"category"])
-        self.assertIn(u"copyGroups", values)
+        self.assertEqual(values[:3], ["annexes", "associatedGroups", "category"])
+        self.assertIn("copyGroups", values)
         self.not_connected()
         self.assertEqual(self.terms(), [])
 
 
 class TestProposingGroupsForUserVocabulary(VocabularyTestCase):
 
-    name = u"imio.pm.wsclient.proposing_groups_for_user_vocabulary"
+    name = "imio.pm.wsclient.proposing_groups_for_user_vocabulary"
 
     def test___call__(self):
         developers, vendors = FAKE_PM.orgs
-        self.assertEqual(self.terms(), [(developers["UID"], u"Developers")])
+        self.assertEqual(self.terms(), [(developers["UID"], "Developers")])
         # the creators groups of the user, sorted by title
-        FAKE_PM.users[u"pmCreator1"]["groups"].append(u"vendors_creators")
+        FAKE_PM.users["pmCreator1"]["groups"].append("vendors_creators")
         self.clean_memoize()
         self.assertEqual(
             self.terms(),
-            [(developers["UID"], u"Developers"), (vendors["UID"], u"Vendors")],
+            [(developers["UID"], "Developers"), (vendors["UID"], "Vendors")],
         )
         # a proposing group forced by the field mappings
         field_mappings = self.settings.field_mappings
         self.settings.field_mappings = field_mappings + [
-            {"field_name": u"proposingGroup", "expression": u"string:vendors"}
+            {"field_name": "proposingGroup", "expression": "string:vendors"}
         ]
-        self.assertEqual(self.terms(), [(vendors["UID"], u"Vendors")])
+        self.assertEqual(self.terms(), [(vendors["UID"], "Vendors")])
         self.assertFalse(self.request.get("error_in_vocabularies"))
-        FAKE_PM.users[u"pmCreator1"]["groups"] = [u"developers_creators"]
+        FAKE_PM.users["pmCreator1"]["groups"] = ["developers_creators"]
         self.clean_memoize()
         self.assertEqual(self.terms(), [])
         self.assertTrue(self.request.get("error_in_vocabularies"))
         self.assertEqual(self.messages(), [CAN_NOT_CREATE_FOR_PROPOSING_GROUP_ERROR])
         # a wrong expression
         self.settings.field_mappings = field_mappings + [
-            {"field_name": u"proposingGroup", "expression": u"python: object.unknown()"}
+            {"field_name": "proposingGroup", "expression": "python: object.unknown()"}
         ]
         self.assertEqual(self.terms(), [])
         self.assertTrue(
             self.messages()[0].startswith(
-                u"There was an error evaluating the TAL expression 'python: object.unknown()' for the field "
-                u"'proposingGroup'! The error was : "
+                "There was an error evaluating the TAL expression 'python: object.unknown()' for the field "
+                "'proposingGroup'! The error was : "
             )
         )
         # no field mappings
@@ -127,7 +127,7 @@ class TestProposingGroupsForUserVocabulary(VocabularyTestCase):
         self.assertEqual(self.messages(), [NO_FIELD_MAPPINGS_ERROR])
         # the user is unknown in PloneMeeting: no message (shown by the form)
         self.settings.field_mappings = field_mappings
-        del FAKE_PM.users[u"pmCreator1"]
+        del FAKE_PM.users["pmCreator1"]
         self.clean_memoize()
         self.assertEqual(self.terms(), [])
         self.assertEqual(self.messages(), [])
@@ -139,12 +139,12 @@ class TestProposingGroupsForUserVocabulary(VocabularyTestCase):
 
 class TestCategoriesForUserVocabulary(VocabularyTestCase):
 
-    name = u"imio.pm.wsclient.categories_for_user_vocabulary"
+    name = "imio.pm.wsclient.categories_for_user_vocabulary"
 
     def test___call__(self):
         # the category forced by the field mappings of the layer
         self.request.set("meetingConfigId", "plonegov-assembly")
-        self.assertEqual(self.terms(), [(u"deployment", u"Deployment topics")])
+        self.assertEqual(self.terms(), [("deployment", "Deployment topics")])
         # the categories of the config, sorted by title
         field_mappings = self.settings.field_mappings
         self.settings.field_mappings = [
@@ -153,17 +153,17 @@ class TestCategoriesForUserVocabulary(VocabularyTestCase):
         self.assertEqual(
             [value for value, title in self.terms()],
             [
-                u"deployment",
-                u"development",
-                u"events",
-                u"maintenance",
-                u"projects",
-                u"research",
+                "deployment",
+                "development",
+                "events",
+                "maintenance",
+                "projects",
+                "research",
             ],
         )
         # the config of the submitted form
         self.request.set("meetingConfigId", "")
-        self.request.form["form.widgets.meetingConfigId"] = u"plonegov-assembly"
+        self.request.form["form.widgets.meetingConfigId"] = "plonegov-assembly"
         self.assertEqual(len(self.terms()), 6)
         # no categories in plonemeeting-assembly
         self.request.set("meetingConfigId", "plonemeeting-assembly")
@@ -172,19 +172,19 @@ class TestCategoriesForUserVocabulary(VocabularyTestCase):
         # a forced category that does not exist
         self.request.set("meetingConfigId", "plonegov-assembly")
         self.settings.field_mappings = [
-            {"field_name": u"category", "expression": u"string:unknown"}
+            {"field_name": "category", "expression": "string:unknown"}
         ]
         self.assertEqual(self.terms(), [])
         self.assertTrue(self.request.get("error_in_vocabularies"))
         self.assertEqual(self.messages(), [CAN_NOT_CREATE_WITH_CATEGORY_ERROR])
         # a wrong expression
         self.settings.field_mappings = [
-            {"field_name": u"category", "expression": u"python: object.unknown()"}
+            {"field_name": "category", "expression": "python: object.unknown()"}
         ]
         self.assertEqual(self.terms(), [])
         self.assertTrue(
             self.messages()[0].startswith(
-                u"There was an error evaluating the TAL expression 'python: object.unknown()' for the field 'category'!"
+                "There was an error evaluating the TAL expression 'python: object.unknown()' for the field 'category'!"
             )
         )
         # no field mappings
@@ -205,18 +205,18 @@ class TestCategoriesForUserVocabulary(VocabularyTestCase):
 
 class TestDesiredMeetingdatesVocabulary(VocabularyTestCase):
 
-    name = u"imio.pm.wsclient.possible_meetingdates_vocabulary"
+    name = "imio.pm.wsclient.possible_meetingdates_vocabulary"
 
     def test___call__(self):
-        meeting_1 = FAKE_PM.add_meeting(u"plonemeeting-assembly", datetime(2013, 3, 3))
-        FAKE_PM.add_meeting(u"plonemeeting-assembly", datetime(2013, 3, 3, 14, 30))
-        meeting_3 = FAKE_PM.add_meeting(u"plonegov-assembly", datetime(2013, 8, 3))
+        meeting_1 = FAKE_PM.add_meeting("plonemeeting-assembly", datetime(2013, 3, 3))
+        FAKE_PM.add_meeting("plonemeeting-assembly", datetime(2013, 3, 3, 14, 30))
+        meeting_3 = FAKE_PM.add_meeting("plonegov-assembly", datetime(2013, 8, 3))
         self.request.set("meetingConfigId", "plonemeeting-assembly")
         self.assertEqual(
             self.terms(),
             [
-                (meeting_1["UID"], u"03/03/2013 00:00"),
-                (FAKE_PM.meetings[1]["UID"], u"03/03/2013 14:30"),
+                (meeting_1["UID"], "03/03/2013 00:00"),
+                (FAKE_PM.meetings[1]["UID"], "03/03/2013 14:30"),
             ],
         )
         # cached for the config
@@ -226,18 +226,18 @@ class TestDesiredMeetingdatesVocabulary(VocabularyTestCase):
         vocabulary = self.vocabulary()
         self.assertEqual(
             [(term.value, term.token, term.title) for term in vocabulary],
-            [(meeting_3["UID"], meeting_3["UID"], u"03/08/2013 00:00")],
+            [(meeting_3["UID"], meeting_3["UID"], "03/08/2013 00:00")],
         )
         # the meetings preferred by the consumer
         getUtility(IRAMCache).invalidateAll()
-        FAKE_PM.add_meeting(u"plonegov-assembly", datetime(2013, 3, 3))
+        FAKE_PM.add_meeting("plonegov-assembly", datetime(2013, 3, 3))
         gsm = getGlobalSiteManager()
         gsm.registerAdapter(
             PreferredMeetings, (Interface, Interface), IPreferredMeetings
         )
         try:
             self.assertEqual(
-                [title for value, title in self.terms()], [u"03/03/2013 00:00"]
+                [title for value, title in self.terms()], ["03/03/2013 00:00"]
             )
         finally:
             gsm.unregisterAdapter(
@@ -258,23 +258,23 @@ class TestDesiredMeetingdatesVocabulary(VocabularyTestCase):
     def test___call___not_connected(self):
         """Master bug: an empty vocabulary is cached when PloneMeeting can not be reached
         (and the meetings of the first user/element for everybody)."""
-        FAKE_PM.add_meeting(u"plonemeeting-assembly", datetime(2013, 3, 3))
+        FAKE_PM.add_meeting("plonemeeting-assembly", datetime(2013, 3, 3))
         self.request.set("meetingConfigId", "plonemeeting-assembly")
         self.not_connected()
         self.assertEqual(self.terms(), [])
-        self.settings.pm_password = u"Meeting_12"
+        self.settings.pm_password = "Meeting_12"
         self.clean_memoize()
         self.assertEqual(len(self.terms()), 1)
 
 
 class TestAnnexesForUserVocabulary(VocabularyTestCase):
 
-    name = u"imio.pm.wsclient.annexes_for_user_vocabulary"
+    name = "imio.pm.wsclient.annexes_for_user_vocabulary"
 
     def test___call__(self):
         # the files of a folder (ISendableAnnexesToPM of testing.zcml)
-        folder = api.content.create(container=self.portal, type="Folder", title=u"Mail")
-        annex = self.create_file(folder, title=u"Annex")
+        folder = api.content.create(container=self.portal, type="Folder", title="Mail")
+        annex = self.create_file(folder, title="Annex")
         self.create_document(folder)
         self.assertEqual(self.terms(folder), [(annex.UID(), "Annex")])
         # no ISendableAnnexesToPM

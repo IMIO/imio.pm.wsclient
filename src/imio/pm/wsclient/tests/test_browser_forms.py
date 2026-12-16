@@ -38,14 +38,14 @@ class TestDisplayDataToSendProvider(WS4PMClientTestCase):
         data = self.provider(document).getDisplayableData()
         # no externalIdentifier, annexes nor empty values, but category and proposingGroup
         self.assertEqual(sorted(data), ["category", "decision", "description", "title"])
-        self.assertEqual(data["title"], u"Document title")
-        self.assertEqual(data["category"], u"")
+        self.assertEqual(data["title"], "Document title")
+        self.assertEqual(data["category"], "")
         self.assertEqual(self.messages(), [])
         # extraAttrs and no title mapping
         self.settings.field_mappings = [
             {
-                "field_name": u"extraAttrs",
-                "expression": u"python: [{'key': 'internalNotes', 'value': '<p>Notes</p>'}]",
+                "field_name": "extraAttrs",
+                "expression": "python: [{'key': 'internalNotes', 'value': '<p>Notes</p>'}]",
             }
         ]
         data = self.provider(document).getDisplayableData()
@@ -59,9 +59,9 @@ class TestDisplayDataToSendProvider(WS4PMClientTestCase):
 
     def test_render(self):
         html = self.provider(self.create_document()).render()
-        self.assertIn(u"Here is a resume of what will be sent to PloneMeeting", html)
-        self.assertIn(u"Document title", html)
-        self.assertIn(u"<p>Document description</p>", html)
+        self.assertIn("Here is a resume of what will be sent to PloneMeeting", html)
+        self.assertIn("Document title", html)
+        self.assertIn("<p>Document description</p>", html)
 
 
 class TestSendToPloneMeetingForm(WS4PMClientTestCase):
@@ -71,7 +71,7 @@ class TestSendToPloneMeetingForm(WS4PMClientTestCase):
 
     def test___init__(self):
         view = self.send_form(self.document, "plonegov-assembly")
-        self.assertEqual(view.label, u"Send to PloneGov assembly")
+        self.assertEqual(view.label, "Send to PloneGov assembly")
         self.assertEqual(view.meetingConfigId, "plonegov-assembly")
         self.assertEqual(view.proposingGroupId, "")
         # only for authenticated users
@@ -79,7 +79,7 @@ class TestSendToPloneMeetingForm(WS4PMClientTestCase):
         self.assertRaises(Unauthorized, self.send_form, self.document)
         login(self.portal, "pmCreator1")
         self.assertEqual(
-            self.send_form(self.document).label, u"Send to PloneMeeting assembly"
+            self.send_form(self.document).label, "Send to PloneMeeting assembly"
         )
 
     def test_handleSendToPloneMeeting(self):
@@ -90,19 +90,19 @@ class TestSendToPloneMeetingForm(WS4PMClientTestCase):
         self.assertEqual(FAKE_PM.items, [])
         # the proposing group is required
         view = self.send_form(self.document)
-        self.request.form["form.buttons.send_to_plonemeeting"] = u"Send"
+        self.request.form["form.buttons.send_to_plonemeeting"] = "Send"
         self.assertIn("There were some errors.", view())
         self.assertEqual(FAKE_PM.items, [])
         self.clean_form()
         # sent
         item = self.send_to_pm(self.document)
         self.assertEqual(self.messages(), [CORRECTLY_SENT_TO_PM_INFO])
-        self.assertEqual(item["creator"], u"pmCreator1")
-        self.assertEqual(item["proposingGroup"], u"developers")
-        self.assertEqual(item["title"], u"Document title")
-        self.assertEqual(item["description"], u"Document description")
-        self.assertEqual(item["decision"], u"<p>Document description</p>")
-        self.assertEqual(item["category"], u"")
+        self.assertEqual(item["creator"], "pmCreator1")
+        self.assertEqual(item["proposingGroup"], "developers")
+        self.assertEqual(item["title"], "Document title")
+        self.assertEqual(item["description"], "Document description")
+        self.assertEqual(item["decision"], "<p>Document description</p>")
+        self.assertEqual(item["category"], "")
         self.assertEqual(item["annexes"], [])
         self.assertEqual(
             IAnnotations(self.document)[WS4PMCLIENT_ANNOTATION_KEY],
@@ -115,23 +115,23 @@ class TestSendToPloneMeetingForm(WS4PMClientTestCase):
             ),
         )
         # with a category, a preferred meeting and the files of a folder
-        folder = api.content.create(container=self.portal, type="Folder", title=u"Mail")
+        folder = api.content.create(container=self.portal, type="Folder", title="Mail")
         annex = self.create_file(folder)
-        meeting = FAKE_PM.add_meeting(u"plonegov-assembly", datetime(2013, 3, 3))
+        meeting = FAKE_PM.add_meeting("plonegov-assembly", datetime(2013, 3, 3))
         item = self.send_to_pm(
             folder,
             "plonegov-assembly",
             **{
-                "form.widgets.category": [u"deployment"],
+                "form.widgets.category": ["deployment"],
                 "form.widgets.preferredMeeting": [meeting["UID"]],
                 "form.widgets.annexes": [annex.UID()],
             }
         )
-        self.assertEqual(item["category"], u"deployment")
+        self.assertEqual(item["category"], "deployment")
         self.assertEqual(item["preferredMeeting"], meeting["UID"])
         self.assertEqual(
             [annex_info["id"] for annex_info in item["annexes"]],
-            [u"annexe-oubliee.txt"],
+            ["annexe-oubliee.txt"],
         )
         self.assertEqual(
             FAKE_PM.files[item["annexes"][0]["file"]["download"]], b"hello\n"
@@ -163,7 +163,7 @@ class TestSendToPloneMeetingForm(WS4PMClientTestCase):
         view.update()
         self.assertIn("standalone", view.actions["cancel"].klass)
         # PloneMeeting can not be reached
-        self.settings.pm_password = u"wrongPassword"
+        self.settings.pm_password = "wrongPassword"
         self.clean_memoize()
         self.assertEqual(self.send_form(self.document)(), "")
         self.assertEqual(self.messages(), [UNABLE_TO_CONNECT_ERROR])
@@ -173,28 +173,28 @@ class TestSendToPloneMeetingForm(WS4PMClientTestCase):
         self.assertNotIn("form-widgets-proposingGroup", html)
         self.assertEqual(self.messages(), [UNABLE_TO_CONNECT_ERROR])
         del self.request.form["ajax_load"]
-        self.settings.pm_password = u"Meeting_12"
+        self.settings.pm_password = "Meeting_12"
         self.clean_memoize()
         # set by the vocabularies, for this request
         del self.request.other["error_in_vocabularies"]
         # the user is unknown in PloneMeeting
         users = dict(FAKE_PM.users)
-        del FAKE_PM.users[u"pmCreator1"]
+        del FAKE_PM.users["pmCreator1"]
         self.assertEqual(self.send_form(self.document)(), "")
         self.assertEqual(
             self.messages(),
-            [u"Could not get userInfos in PloneMeeting for user 'pmCreator1'!"],
+            ["Could not get userInfos in PloneMeeting for user 'pmCreator1'!"],
         )
         del self.request.other["error_in_vocabularies"]
         # the user is not a creator: no proposing group to choose
         FAKE_PM.users = users
-        FAKE_PM.users[u"pmCreator1"]["groups"] = []
+        FAKE_PM.users["pmCreator1"]["groups"] = []
         self.clean_memoize()
         view = self.send_form(self.document)
         view.update()
         self.assertEqual(len(view.widgets["proposingGroup"].terms), 0)
         self.assertEqual(self.messages(), [])
-        FAKE_PM.users[u"pmCreator1"]["groups"] = [u"developers_creators"]
+        FAKE_PM.users["pmCreator1"]["groups"] = ["developers_creators"]
         self.clean_memoize()
         # the URL of an action that is not available to the user
         self.assertRaises(
@@ -236,16 +236,16 @@ class TestSendToPloneMeetingForm(WS4PMClientTestCase):
         self.assertFalse(view.widgets["category"].field.required)
         self.assertEqual(view.widgets["annexes"].mode, "hidden")
         # the category forced by the field mappings, the files of a folder selected by default
-        folder = api.content.create(container=self.portal, type="Folder", title=u"Mail")
+        folder = api.content.create(container=self.portal, type="Folder", title="Mail")
         annexes = [
-            self.create_file(folder, title=title) for title in (u"Annex 1", u"Annex 2")
+            self.create_file(folder, title=title) for title in ("Annex 1", "Annex 2")
         ]
         view = self.send_form(folder, "plonegov-assembly")
         view.update()
         self.assertEqual(view.widgets["category"].mode, "input")
         self.assertTrue(view.widgets["category"].field.required)
         self.assertEqual(
-            [term.value for term in view.widgets["category"].terms], [u"deployment"]
+            [term.value for term in view.widgets["category"].terms], ["deployment"]
         )
         self.assertEqual(view.widgets["annexes"].mode, "input")
         self.assertEqual(
@@ -284,7 +284,7 @@ class TestSendToPloneMeetingForm(WS4PMClientTestCase):
             events.append((event, obj, view._finishedSent, len(FAKE_PM.items)))
 
         view = self.send_form(self.document)
-        view.proposingGroupId = u"developers"
+        view.proposingGroupId = "developers"
         gsm = getGlobalSiteManager()
         gsm.registerHandler(handler, (Interface, IWillbeSendToPMEvent))
         gsm.registerHandler(handler, (Interface, ISentToPMEvent))
@@ -310,7 +310,7 @@ class TestSendToPloneMeetingForm(WS4PMClientTestCase):
             ["plonemeeting-assembly", "plonemeeting-assembly"],
         )
         # a proposing group the user can not use: PloneMeeting refuses the item
-        view.proposingGroupId = u"vendors"
+        view.proposingGroupId = "vendors"
         self.assertFalse(view._doSendToPloneMeeting())
         self.assertEqual(self.messages()[-1], translate(NO_PROPOSING_GROUP_ERROR))
         self.assertEqual(len(FAKE_PM.items), 2)
@@ -319,13 +319,13 @@ class TestSendToPloneMeetingForm(WS4PMClientTestCase):
     def test__doSendToPloneMeeting_warnings(self):
         """Master bug: the warnings of PloneMeeting are never shown to a Manager ('@warnings' in the answer)."""
         self.settings.field_mappings = list(self.settings.field_mappings) + [
-            {"field_name": u"ignore_validation_for", "expression": u"string:category"}
+            {"field_name": "ignore_validation_for", "expression": "string:category"}
         ]
         view = self.send_form(self.document, "plonegov-assembly")
-        view.proposingGroupId = u"developers"
+        view.proposingGroupId = "developers"
         self.assertTrue(view._doSendToPloneMeeting())
         self.assertIn(
-            u"Validation was ignored for following fields: category.", self.messages()
+            "Validation was ignored for following fields: category.", self.messages()
         )
 
     def test__getCreationData(self):
@@ -335,11 +335,11 @@ class TestSendToPloneMeetingForm(WS4PMClientTestCase):
             data,
             {
                 "__children__": [],
-                "category": u"",
-                "decision": u"<p>Document description</p>",
-                "description": u"Document description",
+                "category": "",
+                "decision": "<p>Document description</p>",
+                "description": "Document description",
                 "externalIdentifier": self.document.UID(),
-                "title": u"Document title",
+                "title": "Document title",
             },
         )
 
@@ -363,7 +363,7 @@ class TestSendToPloneMeetingForm(WS4PMClientTestCase):
                 "externalIdentifier",
             ],
         )
-        self.assertEqual(data["category"], u"")
+        self.assertEqual(data["category"], "")
         # the category of the form when the config uses categories, a preferred meeting
         view = self.send_form(self.document, "plonegov-assembly")
         self.request.form.update(
@@ -381,17 +381,17 @@ class TestSendToPloneMeetingForm(WS4PMClientTestCase):
         """Master bug: on a TAL error, _buildDataDict returns the redirect URL instead of
         the data and the form crashes (TypeError in DisplayDataToSendProvider)."""
         self.settings.field_mappings = [
-            {"field_name": u"title", "expression": u"python: object.unknown()"}
+            {"field_name": "title", "expression": "python: object.unknown()"}
         ]
         self.send_form(self.document)()
         self.assertIn(
-            u"There was an error evaluating the TAL expression 'python: object.unknown()' for "
-            u"the field 'title'!",
+            "There was an error evaluating the TAL expression 'python: object.unknown()' for "
+            "the field 'title'!",
             self.messages()[0],
         )
 
     def test__buildAnnexesData(self):
-        folder = api.content.create(container=self.portal, type="Folder", title=u"Mail")
+        folder = api.content.create(container=self.portal, type="Folder", title="Mail")
         annex = self.create_file(folder)
         view = self.send_form(folder)
         self.assertEqual(view._buildAnnexesData(), [])
@@ -401,9 +401,9 @@ class TestSendToPloneMeetingForm(WS4PMClientTestCase):
             [
                 {
                     "@type": "annex",
-                    "title": u"Annexe oubliee",
+                    "title": "Annexe oubliee",
                     "file": {
-                        "filename": u"annexe oubliee.txt",
+                        "filename": "annexe oubliee.txt",
                         "data": base64.b64encode(b"hello\n").decode("ascii"),
                     },
                 }
@@ -414,13 +414,13 @@ class TestSendToPloneMeetingForm(WS4PMClientTestCase):
         self.assertEqual(len(self.send_form(self.document)._getCategoriesVocab()), 0)
         view = self.send_form(self.document, "plonegov-assembly")
         self.assertEqual(
-            [term.value for term in view._getCategoriesVocab()], [u"deployment"]
+            [term.value for term in view._getCategoriesVocab()], ["deployment"]
         )
 
     def test__getProposingGroupsVocab(self):
         view = self.send_form(self.document)
         self.assertEqual(
-            [term.title for term in view._getProposingGroupsVocab()], [u"Developers"]
+            [term.title for term in view._getProposingGroupsVocab()], ["Developers"]
         )
 
     def test__changeFormForErrors(self):

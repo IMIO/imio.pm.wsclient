@@ -41,12 +41,12 @@ class IGeneratedActionsSchema(Interface):
     permissions = schema.Choice(
         title=_("Permissions"),
         required=False,
-        vocabulary=u"imio.pm.wsclient.possible_permissions_vocabulary",
+        vocabulary="imio.pm.wsclient.possible_permissions_vocabulary",
     )
     pm_meeting_config_id = schema.Choice(
         title=_("PloneMeeting meetingConfig id"),
         required=True,
-        vocabulary=u"imio.pm.wsclient.pm_meeting_config_id_vocabulary",
+        vocabulary="imio.pm.wsclient.pm_meeting_config_id_vocabulary",
     )
 
 
@@ -56,7 +56,7 @@ class IFieldMappingsSchema(Interface):
     field_name = schema.Choice(
         title=_("PloneMeeting field name"),
         required=True,
-        vocabulary=u"imio.pm.wsclient.pm_item_data_vocabulary",
+        vocabulary="imio.pm.wsclient.pm_item_data_vocabulary",
     )
     expression = schema.TextLine(
         title=_(
@@ -88,13 +88,13 @@ class IWS4PMClientSettings(Interface):
     """
 
     pm_url = schema.TextLine(
-        title=_(u"PloneMeeting URL"),
+        title=_("PloneMeeting URL"),
         required=True,
     )
     pm_timeout = schema.Int(
-        title=_(u"PloneMeeting connection timeout"),
+        title=_("PloneMeeting connection timeout"),
         description=_(
-            u"Enter the timeout while connecting to PloneMeeting. Do not set a too high timeout because it "
+            "Enter the timeout while connecting to PloneMeeting. Do not set a too high timeout because it "
             "will impact the load of the viewlet showing PM infos on a sent element if PM is not available. "
             "Default is '10' seconds."
         ),
@@ -104,7 +104,7 @@ class IWS4PMClientSettings(Interface):
     pm_username = schema.TextLine(
         title=_("PloneMeeting username to use"),
         description=_(
-            u"The user must be at least a 'MeetingManager'. Nevertheless, items will be created regarding "
+            "The user must be at least a 'MeetingManager'. Nevertheless, items will be created regarding "
             "the <i>User ids mappings</i> defined here under."
         ),
         required=True,
@@ -200,8 +200,8 @@ class WS4PMClientSettingsEditForm(RegistryEditForm):
     """
 
     schema = IWS4PMClientSettings
-    label = _(u"WS4PM Client settings")
-    description = _(u"""""")
+    label = _("WS4PM Client settings")
+    description = _("""""")
 
     fields = field.Fields(IWS4PMClientSettings)
     fields["generated_actions"].widgetFactory = DataGridFieldFactory
@@ -240,12 +240,12 @@ class WS4PMClientSettingsEditForm(RegistryEditForm):
             return
 
         self.applyChanges(data)
-        IStatusMessage(self.request).addStatusMessage(_(u"Changes saved"), "info")
+        IStatusMessage(self.request).addStatusMessage(_("Changes saved"), "info")
         self.context.REQUEST.RESPONSE.redirect("@@ws4pmclient-settings")
 
     @button.buttonAndHandler(_("Cancel"), name="cancel")
     def handleCancel(self, action):
-        IStatusMessage(self.request).addStatusMessage(_(u"Edit cancelled"), "info")
+        IStatusMessage(self.request).addStatusMessage(_("Edit cancelled"), "info")
         self.request.response.redirect(
             "%s/%s" % (getSite().absolute_url(), self.control_panel_view)
         )
@@ -548,7 +548,7 @@ class WS4PMClientSettings(ControlPanelFormWrapper):
             except Exception as exc:
                 IStatusMessage(self.request).addStatusMessage(
                     _(
-                        u"An error occured while generating the document in PloneMeeting! "
+                        "An error occured while generating the document in PloneMeeting! "
                         "The error message was : %s" % exc
                     ),
                     "error",
@@ -560,24 +560,24 @@ class WS4PMClientSettings(ControlPanelFormWrapper):
         session = self._rest_connectToPloneMeeting()
         if session is not None:
             available_data = [
-                u"annexes",
-                u"associatedGroups",
-                u"category",
-                u"decision",
-                u"externalIdentifier",
-                u"extraAttrs",
-                u"groupsInCharge",
-                u"ignore_validation_for",
-                u"ignore_not_used_data",
-                u"motivation",
-                u"optionalAdvisers",
-                u"preferredMeeting",
-                u"proposingGroup",
-                u"title",
+                "annexes",
+                "associatedGroups",
+                "category",
+                "decision",
+                "externalIdentifier",
+                "extraAttrs",
+                "groupsInCharge",
+                "ignore_validation_for",
+                "ignore_not_used_data",
+                "motivation",
+                "optionalAdvisers",
+                "preferredMeeting",
+                "proposingGroup",
+                "title",
             ]
             ignored_data = [
-                u"itemIsSigned",
-                u"itemTags",
+                "itemIsSigned",
+                "itemTags",
             ]
             configs_url = "{0}/@users/{1}?extra_include=configs".format(
                 self.url,
@@ -759,7 +759,7 @@ class WS4PMClientSettings(ControlPanelFormWrapper):
             res = Expression(expression)(ctx)
         # make sure we do not return None because it breaks REST call
         if res is None:
-            return u""
+            return ""
         else:
             return res
 
@@ -770,7 +770,7 @@ class WS4PMClientSettings(ControlPanelFormWrapper):
         """
         # get the pm_meeting_config_id_vocabulary so we will be able to displayValue
         factory = queryUtility(
-            IVocabularyFactory, u"imio.pm.wsclient.pm_meeting_config_id_vocabulary"
+            IVocabularyFactory, "imio.pm.wsclient.pm_meeting_config_id_vocabulary"
         )
         # self.context is portal
         meetingConfigVocab = factory(self.context)

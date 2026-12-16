@@ -110,7 +110,7 @@ class PloneMeetingInfosViewlet(ViewletBase):
         except Exception as exc:
             return (
                 _(
-                    u"An error occured while searching for linked items in PloneMeeting!  "
+                    "An error occured while searching for linked items in PloneMeeting!  "
                     "The error message was : %s" % exc
                 ),
                 "error",
@@ -155,7 +155,7 @@ class PloneMeetingInfosViewlet(ViewletBase):
         if not len(items) == len(sent_to):
             # get meetingConfigs infos, use meetingConfig vocabulary
             factory = queryUtility(
-                IVocabularyFactory, u"imio.pm.wsclient.pm_meeting_config_id_vocabulary"
+                IVocabularyFactory, "imio.pm.wsclient.pm_meeting_config_id_vocabulary"
             )
             meetingConfigVocab = factory(self.portal_state.portal())
             # add special result

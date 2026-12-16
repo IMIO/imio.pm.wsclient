@@ -32,7 +32,7 @@ class TestFileRawReadFile(WS4PMClientTestCase):
         self.assertEqual(next(iter(self.reader)), b"hello\n")
 
     def test_name(self):
-        self.assertEqual(self.reader.name, u"annexe oubliée.txt")
+        self.assertEqual(self.reader.name, "annexe oubliée.txt")
 
     def test_mimeType(self):
         self.assertEqual(self.reader.mimeType, "text/plain")

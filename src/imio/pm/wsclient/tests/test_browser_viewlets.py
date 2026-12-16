@@ -36,41 +36,41 @@ class TestPloneMeetingInfosViewlet(WS4PMClientTestCase):
         viewlet = self.viewlet()
         self.assertFalse(viewlet.available())
         # a TAL condition takes precedence (memoized)
-        self.settings.viewlet_display_condition = u"python: True"
+        self.settings.viewlet_display_condition = "python: True"
         self.assertFalse(viewlet.available())
         self.clean_memoize(viewlet)
         self.assertEqual(viewlet.available(), (CAN_NOT_SEE_LINKED_ITEMS_INFO, "info"))
         # sent, displayed by default
-        self.settings.viewlet_display_condition = u""
+        self.settings.viewlet_display_condition = ""
         item = self.send_to_pm(self.document)
         self.clean_memoize(viewlet)
         self.assertTrue(viewlet.available() is True)
         # a TAL condition using isLinked
         self.settings.viewlet_display_condition = (
-            u'python: isLinked and object.portal_type == "wrong_value"'
+            'python: isLinked and object.portal_type == "wrong_value"'
         )
         self.clean_memoize(viewlet)
         self.assertFalse(viewlet.available())
         self.settings.viewlet_display_condition = (
-            u'python: isLinked and object.portal_type == "Document"'
+            'python: isLinked and object.portal_type == "Document"'
         )
         self.clean_memoize(viewlet)
         self.assertTrue(viewlet.available() is True)
         # a wrong TAL condition: an error message
         self.settings.viewlet_display_condition = (
-            u"python: object.getUnexistingAttribute()"
+            "python: object.getUnexistingAttribute()"
         )
         self.clean_memoize(viewlet)
         message, level = viewlet.available()
         self.assertEqual(level, "error")
         self.assertTrue(
             message.startswith(
-                u"Unable to display informations about the potentially linked item"
+                "Unable to display informations about the potentially linked item"
             )
         )
         # PloneMeeting can not be reached: an error message, the element is still linked
-        self.settings.viewlet_display_condition = u""
-        self.settings.pm_url = u"http://wrong/url"
+        self.settings.viewlet_display_condition = ""
+        self.settings.pm_url = "http://wrong/url"
         self.clean_memoize(viewlet)
         self.assertEqual(viewlet.available(), (UNABLE_TO_CONNECT_ERROR, "error"))
         self.assertEqual(
@@ -89,16 +89,16 @@ class TestPloneMeetingInfosViewlet(WS4PMClientTestCase):
         self.assertEqual(info["UID"], item["UID"])
         self.assertEqual(
             info["extra_include_config"],
-            {"id": u"plonemeeting-assembly", "title": u"PloneMeeting assembly"},
+            {"id": "plonemeeting-assembly", "title": "PloneMeeting assembly"},
         )
         self.assertEqual(
-            info["review_state"], {"token": u"itemcreated", "title": u"Created"}
+            info["review_state"], {"token": "itemcreated", "title": "Created"}
         )
         self.assertEqual(info["extra_include_meeting"], {})
         self.assertEqual(info["extra_include_annexes"], [])
         self.assertEqual(
             [template["id"] for template in info["extra_include_pod_templates"]],
-            [u"itemTemplate"],
+            ["itemTemplate"],
         )
 
     def test_getPloneMeetingLinkedInfos(self):
@@ -124,10 +124,10 @@ class TestPloneMeetingInfosViewlet(WS4PMClientTestCase):
         )
         # linked items (delayed item), the last created first
         successor_1 = FAKE_PM.add_item(
-            u"plonemeeting-assembly", u"developers", u"pmCreator1", title=u"Successor 1"
+            "plonemeeting-assembly", "developers", "pmCreator1", title="Successor 1"
         )
         successor_2 = FAKE_PM.add_item(
-            u"plonegov-assembly", u"developers", u"pmCreator1", title=u"Successor 2"
+            "plonegov-assembly", "developers", "pmCreator1", title="Successor 2"
         )
         item["successors"] = [successor_1["UID"]]
         successor_1["successors"] = [successor_2["UID"]]
@@ -135,14 +135,14 @@ class TestPloneMeetingInfosViewlet(WS4PMClientTestCase):
         self.clean_memoize(viewlet)
         self.assertEqual(
             [info["id"] for info in viewlet.getPloneMeetingLinkedInfos()],
-            [u"successor-2", u"successor-1", u"document-title"],
+            ["successor-2", "successor-1", "document-title"],
         )
         # an item of PloneMeeting linked to the element but not in its annotation (sent by PloneMeeting)
         FAKE_PM.add_item(
-            u"plonegov-assembly",
-            u"developers",
-            u"pmCreator1",
-            title=u"Sent",
+            "plonegov-assembly",
+            "developers",
+            "pmCreator1",
+            title="Sent",
             externalIdentifier=self.document.UID(),
         )
         self.clean_memoize(viewlet)
@@ -160,9 +160,9 @@ class TestPloneMeetingInfosViewlet(WS4PMClientTestCase):
         self.send_to_pm(
             self.document,
             "plonegov-assembly",
-            **{"form.widgets.category": [u"deployment"]}
+            **{"form.widgets.category": ["deployment"]}
         )
-        FAKE_PM.items[-1]["proposingGroup"] = u"vendors"
+        FAKE_PM.items[-1]["proposingGroup"] = "vendors"
         login(self.portal, "pmCreator1")
         infos = self.viewlet().getPloneMeetingLinkedInfos()
         self.assertEqual(
@@ -170,7 +170,7 @@ class TestPloneMeetingInfosViewlet(WS4PMClientTestCase):
             {
                 "extra_include_config": {
                     "id": "plonegov-assembly",
-                    "title": u"PloneGov assembly",
+                    "title": "PloneGov assembly",
                 }
             },
         )
@@ -179,9 +179,9 @@ class TestPloneMeetingInfosViewlet(WS4PMClientTestCase):
         viewlet = self.viewlet(self.portal)
         self.assertEqual(viewlet.displayMeetingDate(""), "-")
         self.assertEqual(viewlet.displayMeetingDate(None), "-")
-        self.assertEqual(viewlet.displayMeetingDate("2013-06-10"), u"2013-06-10")
+        self.assertEqual(viewlet.displayMeetingDate("2013-06-10"), "2013-06-10")
         self.assertEqual(
-            viewlet.displayMeetingDate("2013-06-10 (15:30)"), u"2013-06-10 (15:30)"
+            viewlet.displayMeetingDate("2013-06-10 (15:30)"), "2013-06-10 (15:30)"
         )
 
     def test_format_icon(self):
@@ -196,42 +196,42 @@ class TestPloneMeetingInfosViewlet(WS4PMClientTestCase):
 
     def test_render(self):
         # not sent: nothing
-        self.assertEqual(self.viewlet().render().strip(), u"")
+        self.assertEqual(self.viewlet().render().strip(), "")
         # the item with its annexes and documents
-        folder = api.content.create(container=self.portal, type="Folder", title=u"Mail")
+        folder = api.content.create(container=self.portal, type="Folder", title="Mail")
         self.create_file(folder)
         item = self.send_to_pm(
             folder, **{"form.widgets.annexes": [folder.objectValues()[0].UID()]}
         )
         html = self.viewlet(folder).render()
-        self.assertIn(u"PloneMeeting informations", html)
-        self.assertIn(u'href="{0}"'.format(item["@id"]), html)
-        self.assertIn(u">Mail</a>", html)
-        self.assertIn(u"M. PMCreator One", html)
-        self.assertIn(u"PloneMeeting assembly", html)
-        self.assertIn(u"Created", html)
+        self.assertIn("PloneMeeting informations", html)
+        self.assertIn('href="{0}"'.format(item["@id"]), html)
+        self.assertIn(">Mail</a>", html)
+        self.assertIn("M. PMCreator One", html)
+        self.assertIn("PloneMeeting assembly", html)
+        self.assertIn("Created", html)
         self.assertIn(
-            u"{0}/@@download_annex_from_plonemeeting?itemUID={1}&amp;annex_id=annexe-oubliee.txt".format(
+            "{0}/@@download_annex_from_plonemeeting?itemUID={1}&amp;annex_id=annexe-oubliee.txt".format(
                 folder.absolute_url(), item["UID"]
             ),
             html,
         )
         self.assertIn(
-            u"{0}/@@generate_document_from_plonemeeting?itemUID={1}&amp;templateId=itemTemplate__format__"
-            u"odt&amp;templateFilename=itemTemplate&amp;templateFormat=odt".format(
+            "{0}/@@generate_document_from_plonemeeting?itemUID={1}&amp;templateId=itemTemplate__format__"
+            "odt&amp;templateFilename=itemTemplate&amp;templateFormat=odt".format(
                 folder.absolute_url(), item["UID"]
             ),
             html,
         )
         # Plone 6 icons: the annex and the document format
-        self.assertIn(u"bi-paperclip", html)
-        self.assertIn(u"bi-file-earmark-richtext", html)
-        self.assertNotIn(u"<img", html)
+        self.assertIn("bi-paperclip", html)
+        self.assertIn("bi-file-earmark-richtext", html)
+        self.assertNotIn("<img", html)
         # an error message
-        self.settings.pm_url = u"http://wrong/url"
+        self.settings.pm_url = "http://wrong/url"
         self.clean_memoize()
         html = self.viewlet(folder).render()
-        self.assertIn(u"portalMessage error", html)
+        self.assertIn("portalMessage error", html)
         self.assertIn(UNABLE_TO_CONNECT_ERROR, html)
 
     @unittest.expectedFailure
@@ -241,5 +241,5 @@ class TestPloneMeetingInfosViewlet(WS4PMClientTestCase):
         self.send_to_pm(self.document)
         login(self.portal, "pmCreator2")
         html = self.viewlet().render()
-        self.assertIn(u"portalMessage info", html)
+        self.assertIn("portalMessage info", html)
         self.assertIn(CAN_NOT_SEE_LINKED_ITEMS_INFO, html)

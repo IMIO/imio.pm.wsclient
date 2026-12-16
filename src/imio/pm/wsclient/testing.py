@@ -43,15 +43,15 @@ import transaction
 import unittest
 
 
-PM_URL = u"http://pm.example.org/plone"
-PM_USERNAME = u"pmManager"
-PM_PASSWORD = u"Meeting_12"
+PM_URL = "http://pm.example.org/plone"
+PM_USERNAME = "pmManager"
+PM_PASSWORD = "Meeting_12"
 USER_PASSWORD = "Password_12"
 SEND_TO_PM_VIEW_NAME = "@@send_to_plonemeeting_form"
 STATE_TITLES = {
-    "itemcreated": u"Created",
-    "accepted": u"Accepted",
-    "delayed": u"Delayed",
+    "itemcreated": "Created",
+    "accepted": "Accepted",
+    "delayed": "Delayed",
 }
 
 
@@ -101,68 +101,68 @@ class FakePloneMeeting(object):
         self._uids = itertools.count(1)
         self._created = itertools.count(1)
         self.users = {
-            u"pmManager": {
-                "fullname": u"M. PMManager",
+            "pmManager": {
+                "fullname": "M. PMManager",
                 "manager": True,
-                "groups": [u"developers_creators", u"developers_reviewers"],
+                "groups": ["developers_creators", "developers_reviewers"],
             },
-            u"pmCreator1": {
-                "fullname": u"M. PMCreator One",
-                "groups": [u"developers_creators"],
+            "pmCreator1": {
+                "fullname": "M. PMCreator One",
+                "groups": ["developers_creators"],
             },
-            u"pmCreator2": {
-                "fullname": u"M. PMCreator Two",
-                "groups": [u"vendors_creators"],
+            "pmCreator2": {
+                "fullname": "M. PMCreator Two",
+                "groups": ["vendors_creators"],
             },
         }
         self.orgs = [
-            {"id": u"developers", "UID": self._uid(), "title": u"Developers"},
-            {"id": u"vendors", "UID": self._uid(), "title": u"Vendors"},
+            {"id": "developers", "UID": self._uid(), "title": "Developers"},
+            {"id": "vendors", "UID": self._uid(), "title": "Vendors"},
         ]
         self.configs = [
             {
-                "id": u"plonemeeting-assembly",
-                "title": u"PloneMeeting assembly",
+                "id": "plonemeeting-assembly",
+                "title": "PloneMeeting assembly",
                 "categories": [],
-                "item_type": u"MeetingItemPma",
-                "meeting_type": u"MeetingPma",
+                "item_type": "MeetingItemPma",
+                "meeting_type": "MeetingPma",
                 "usedItemAttributes": [
-                    u"description",
-                    u"motivation",
-                    u"toDiscuss",
-                    u"itemIsSigned",
+                    "description",
+                    "motivation",
+                    "toDiscuss",
+                    "itemIsSigned",
                 ],
             },
             {
-                "id": u"plonegov-assembly",
-                "title": u"PloneGov assembly",
+                "id": "plonegov-assembly",
+                "title": "PloneGov assembly",
                 "categories": [
                     {"id": cat_id, "title": title, "enabled": True}
                     for cat_id, title in (
-                        (u"deployment", u"Deployment topics"),
-                        (u"maintenance", u"Maintenance topics"),
-                        (u"development", u"Development topics"),
-                        (u"events", u"Events"),
-                        (u"research", u"Research topics"),
-                        (u"projects", u"Projects"),
+                        ("deployment", "Deployment topics"),
+                        ("maintenance", "Maintenance topics"),
+                        ("development", "Development topics"),
+                        ("events", "Events"),
+                        ("research", "Research topics"),
+                        ("projects", "Projects"),
                     )
                 ],
-                "item_type": u"MeetingItemPga",
-                "meeting_type": u"MeetingPga",
+                "item_type": "MeetingItemPga",
+                "meeting_type": "MeetingPga",
                 "usedItemAttributes": [
-                    u"description",
-                    u"category",
-                    u"copyGroups",
-                    u"itemTags",
+                    "description",
+                    "category",
+                    "copyGroups",
+                    "itemTags",
                 ],
             },
         ]
         self.pod_templates = [
             {
-                "id": u"itemTemplate",
+                "id": "itemTemplate",
                 "UID": self._uid(),
-                "title": u"Meeting item",
-                "formats": [u"odt", u"pdf"],
+                "title": "Meeting item",
+                "formats": ["odt", "pdf"],
             }
         ]
         self.items = []
@@ -170,32 +170,32 @@ class FakePloneMeeting(object):
         self.files = {}
 
     def _uid(self):
-        return u"%032x" % next(self._uids)
+        return "%032x" % next(self._uids)
 
     def find(self, elements, value, keys=("id", "UID")):
         for element in elements:
             if value in [element.get(key) for key in keys]:
                 return element
 
-    def add_meeting(self, config_id, date, review_state=u"created"):
+    def add_meeting(self, config_id, date, review_state="created"):
         cfg = self.find(self.configs, config_id)
         meeting = {
             "UID": self._uid(),
-            "id": u"o%d" % (len(self.meetings) + 1),
+            "id": "o%d" % (len(self.meetings) + 1),
             "config_id": cfg["id"],
             "date": date.strftime("%Y-%m-%dT%H:%M:%S"),
             "title": date.strftime("%d %B %Y"),
             "review_state": review_state,
             "@type": cfg["meeting_type"],
         }
-        meeting["@id"] = u"{0}/Members/pmManager/mymeetings/{1}/{2}".format(
+        meeting["@id"] = "{0}/Members/pmManager/mymeetings/{1}/{2}".format(
             self.url, cfg["id"], meeting["id"]
         )
         self.meetings.append(meeting)
         return meeting
 
     def add_item(
-        self, config_id, proposing_group, creator, title=u"", annexes=(), **data
+        self, config_id, proposing_group, creator, title="", annexes=(), **data
     ):
         """Item as created by the @item endpoint, annexes as sent in __children__."""
         cfg = self.find(self.configs, config_id)
@@ -207,25 +207,25 @@ class FakePloneMeeting(object):
             proposingGroup=self.find(self.orgs, proposing_group)["id"],
             UID=self._uid(),
             id=normalize(title),
-            review_state=u"itemcreated",
+            review_state="itemcreated",
             meeting=None,
             successors=[],
             annexes=[],
-            created=u"2026-01-01T10:%02d:00+00:00" % next(self._created),
+            created="2026-01-01T10:%02d:00+00:00" % next(self._created),
         )
         item["@type"] = cfg["item_type"]
-        item["@id"] = u"{0}/Members/{1}/mymeetings/{2}/{3}".format(
+        item["@id"] = "{0}/Members/{1}/mymeetings/{2}/{3}".format(
             self.url, creator, cfg["id"], item["id"]
         )
         for annex in annexes:
             annex_id = normalize(annex["file"]["filename"])
-            download = u"{0}/{1}/@@download/file".format(item["@id"], annex_id)
+            download = "{0}/{1}/@@download/file".format(item["@id"], annex_id)
             content = base64.b64decode(annex["file"]["data"])
             self.files[download] = content
             item["annexes"].append(
                 {
-                    "@id": u"{0}/{1}".format(item["@id"], annex_id),
-                    "@type": u"annex",
+                    "@id": "{0}/{1}".format(item["@id"], annex_id),
+                    "@type": "annex",
                     "UID": self._uid(),
                     "id": annex_id,
                     "title": annex["title"],
@@ -242,9 +242,9 @@ class FakePloneMeeting(object):
         return item
 
     def answer(self, method, url, auth, data=None):
-        if not url.startswith(self.url + u"/"):
+        if not url.startswith(self.url + "/"):
             raise requests.exceptions.ConnectionError(
-                u"Failed to establish a new connection to {0}".format(url)
+                "Failed to establish a new connection to {0}".format(url)
             )
         if not auth or auth[0] not in self.users or auth[1] != PM_PASSWORD:
             return FakeResponse(
@@ -252,17 +252,17 @@ class FakePloneMeeting(object):
             )
         if url in self.files:
             return FakeResponse(200, content=self.files[url])
-        path, _, query = url[len(self.url) + 1 :].partition(u"?")
+        path, _, query = url[len(self.url) + 1 :].partition("?")
         query = parse_qs(query, keep_blank_values=True)
-        if path.endswith(u"/document-generation"):
+        if path.endswith("/document-generation"):
             template = self.find(self.pod_templates, query["template_uid"][0])
             return FakeResponse(
                 200,
-                content=u"{0} ({1})".format(
+                content="{0} ({1})".format(
                     template["title"], query["output_format"][0]
                 ).encode("utf-8"),
             )
-        endpoint, _, rest = path.partition(u"/")
+        endpoint, _, rest = path.partition("/")
         user_id = (data or {}).get("in_name_of") or query.get("in_name_of", [auth[0]])[
             0
         ]
@@ -271,7 +271,7 @@ class FakePloneMeeting(object):
                 400,
                 {"type": "BadRequest", "message": "User %s does not exist!" % user_id},
             )
-        handler = getattr(self, "_{0}_{1}".format(method, endpoint.lstrip(u"@")), None)
+        handler = getattr(self, "_{0}_{1}".format(method, endpoint.lstrip("@")), None)
         if handler is None:
             return FakeResponse(
                 404, {"type": "NotFound", "message": "Resource not found: %s" % url}
@@ -307,7 +307,7 @@ class FakePloneMeeting(object):
                 if [
                     g
                     for g in groups
-                    if g.startswith(org["id"] + u"_")
+                    if g.startswith(org["id"] + "_")
                     and (not suffixes or g[len(org["id"]) + 1 :] in suffixes)
                 ]
             ]
@@ -342,12 +342,12 @@ class FakePloneMeeting(object):
     def _can_see(self, user_id, item):
         user = self.users[user_id]
         return user.get("manager") or [
-            g for g in user["groups"] if g.startswith(item["proposingGroup"] + u"_")
+            g for g in user["groups"] if g.startswith(item["proposingGroup"] + "_")
         ]
 
-    def _serialize(self, user_id, item, query, full=False, prefix=u""):
+    def _serialize(self, user_id, item, query, full=False, prefix=""):
         res = {
-            key: item.get(key, u"")
+            key: item.get(key, "")
             for key in ("@id", "@type", "UID", "id", "title", "description", "created")
         }
         res["review_state"] = item["review_state"]
@@ -380,13 +380,13 @@ class FakePloneMeeting(object):
                         "title": category and category["title"],
                     },
                     "preferredMeeting": {
-                        "token": meeting and meeting["UID"] or u"whatever",
+                        "token": meeting and meeting["UID"] or "whatever",
                         "title": meeting and meeting["title"],
                     },
-                    "externalIdentifier": item.get("externalIdentifier", u""),
+                    "externalIdentifier": item.get("externalIdentifier", ""),
                 }
             )
-        asked = query.get(prefix + u"extra_include", [])
+        asked = query.get(prefix + "extra_include", [])
         if "meeting" in asked:
             meeting = self.find(self.meetings, item["meeting"], keys=("UID",))
             res["extra_include_meeting"] = meeting and self._meeting(meeting) or {}
@@ -396,7 +396,7 @@ class FakePloneMeeting(object):
                     user_id,
                     linked_item,
                     query,
-                    prefix=prefix + u"extra_include_linked_items_",
+                    prefix=prefix + "extra_include_linked_items_",
                 )
                 for linked_item in self._successors(item)
                 if self._can_see(user_id, linked_item)
@@ -414,8 +414,8 @@ class FakePloneMeeting(object):
                     "outputs": [
                         {
                             "format": output_format,
-                            "url": u"{0}/document-generation?template_uid={1}"
-                            u"&output_format={2}".format(
+                            "url": "{0}/document-generation?template_uid={1}"
+                            "&output_format={2}".format(
                                 item["@id"], template["UID"], output_format
                             ),
                         }
@@ -441,7 +441,7 @@ class FakePloneMeeting(object):
             key: meeting[key]
             for key in ("@id", "@type", "UID", "id", "title", "date", "review_state")
         }
-        res.update({"@extra_includes": [], "description": u"", "enabled": None})
+        res.update({"@extra_includes": [], "description": "", "enabled": None})
         return res
 
     def _get_search(self, user_id, rest, query, data):
@@ -504,13 +504,13 @@ class FakePloneMeeting(object):
         data = dict(json_data)
         cfg = self.find(self.configs, data.pop("config_id"))
         org = self.find(self.orgs, data.pop("proposingGroup"))
-        if not org or org["id"] + u"_creators" not in self.users[user_id]["groups"]:
+        if not org or org["id"] + "_creators" not in self.users[user_id]["groups"]:
             return FakeResponse(
                 400,
                 {
                     "type": "BadRequest",
-                    "message": u"[{'field': 'proposingGroup', 'message': "
-                    u"u'Proposing group is not available for user.', 'error': 'ValidationError'}]",
+                    "message": "[{'field': 'proposingGroup', 'message': "
+                    "u'Proposing group is not available for user.', 'error': 'ValidationError'}]",
                 },
             )
         ignored = data.pop("ignore_validation_for", [])
@@ -521,13 +521,12 @@ class FakePloneMeeting(object):
                     400,
                     {
                         "type": "BadRequest",
-                        "message": u"[{'field': 'category', 'message': "
-                        u"u'Please select a category.', 'error': 'ValidationError'}]",
+                        "message": "[{'field': 'category', 'message': "
+                        "u'Please select a category.', 'error': 'ValidationError'}]",
                     },
                 )
             warnings.append(
-                u"Validation was ignored for following fields: %s."
-                % u", ".join(ignored)
+                "Validation was ignored for following fields: %s." % ", ".join(ignored)
             )
         data.pop("in_name_of", None)
         item = self.add_item(
@@ -602,32 +601,32 @@ class WS4PMClientLayer(PloneSandboxLayer):
         settings.pm_username = PM_USERNAME
         settings.pm_password = PM_PASSWORD
         settings.user_mappings = [
-            {"local_userid": str(TEST_USER_ID), "pm_userid": u"pmCreator1"}
+            {"local_userid": str(TEST_USER_ID), "pm_userid": "pmCreator1"}
         ]
         settings.field_mappings = [
-            {"field_name": u"title", "expression": u"object/Title"},
-            {"field_name": u"description", "expression": u"object/Description"},
+            {"field_name": "title", "expression": "object/Title"},
+            {"field_name": "description", "expression": "object/Description"},
             {
-                "field_name": u"decision",
-                "expression": u"string:<p>${object/Description}</p>",
+                "field_name": "decision",
+                "expression": "string:<p>${object/Description}</p>",
             },
             # plonegov-assembly uses categories: the item is always sent in "deployment"
             {
-                "field_name": u"category",
-                "expression": u'python: object.REQUEST.get("meetingConfigId") != "plonemeeting-assembly" and "deployment" or ""',
+                "field_name": "category",
+                "expression": 'python: object.REQUEST.get("meetingConfigId") != "plonemeeting-assembly" and "deployment" or ""',
             },
-            {"field_name": u"externalIdentifier", "expression": u"object/UID"},
+            {"field_name": "externalIdentifier", "expression": "object/UID"},
         ]
         settings.generated_actions = [
             {
-                "pm_meeting_config_id": u"plonemeeting-assembly",
-                "condition": u"python:True",
-                "permissions": u"View",
+                "pm_meeting_config_id": "plonemeeting-assembly",
+                "condition": "python:True",
+                "permissions": "View",
             },
             {
-                "pm_meeting_config_id": u"plonegov-assembly",
-                "condition": u"python:True",
-                "permissions": u"Modify portal content",
+                "pm_meeting_config_id": "plonegov-assembly",
+                "condition": "python:True",
+                "permissions": "Modify portal content",
             },
         ]
         transaction.commit()
@@ -659,20 +658,20 @@ class WS4PMClientTestCase(unittest.TestCase):
         )
         self.settings = self.ws4pmSettings.settings()
 
-    def create_document(self, container=None, title=u"Document title"):
+    def create_document(self, container=None, title="Document title"):
         return api.content.create(
             container=container or self.portal,
             type="Document",
             title=title,
-            description=u"Document description",
+            description="Document description",
         )
 
     def create_file(
         self,
         container,
-        title=u"Annexe oubliée",
+        title="Annexe oubliée",
         data=b"hello\n",
-        filename=u"annexe oubliée.txt",
+        filename="annexe oubliée.txt",
     ):
         obj = api.content.create(container=container, type="File", title=title)
         obj.file = NamedBlobFile(data=data, filename=filename)
@@ -691,7 +690,7 @@ class WS4PMClientTestCase(unittest.TestCase):
         self,
         obj,
         meeting_config_id="plonemeeting-assembly",
-        proposing_group=u"developers",
+        proposing_group="developers",
         **form
     ):
         """Submit the send form like a user; returns the created PloneMeeting item or None."""
@@ -702,7 +701,7 @@ class WS4PMClientTestCase(unittest.TestCase):
                 "form.widgets.proposingGroup": [
                     FAKE_PM.find(FAKE_PM.orgs, proposing_group)["UID"]
                 ],
-                "form.buttons.send_to_plonemeeting": u"Send",
+                "form.buttons.send_to_plonemeeting": "Send",
             }
         )
         self.request.form.update(form)
