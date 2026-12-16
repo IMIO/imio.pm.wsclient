@@ -3,7 +3,7 @@
 <tal:block define="items view/getPloneMeetingLinkedInfos;
                    DateTime python:modules['DateTime'].DateTime;
                    toLocalizedTime nocall:context/@@plone/toLocalizedTime;
-                   portal_url context/@@plone_portal_state/portal_url;"
+                   icons nocall:context/@@iconresolver;"
            i18n:domain="imio.pm.wsclient">
 
     <fieldset><legend i18n:translate="">PloneMeeting informations</legend>
@@ -42,7 +42,7 @@
                            tal:attributes="title annex/title;"
                            tal:repeat="annex item/extra_include_annexes">
                              <a href="#" tal:attributes="href string:${context/absolute_url}/@@download_annex_from_plonemeeting?itemUID=${item/UID}&annex_id=${annex/id}">
-                         <img src="#" tal:attributes="src string:${portal_url}/++resource++imio.pm.wsclient.images/annex.png">
+                         <tal:icon replace="structure python: icons.tag('paperclip')" />
                          <span tal:content="annex/title"/>
                        </a>&nbsp;
                      </span>
@@ -53,7 +53,7 @@
                            tal:repeat="podTemplate item/extra_include_pod_templates">
                        <tal:while repeat="format podTemplate/outputs">
                          <a href="#" tal:attributes="href string:${context/absolute_url}/@@generate_document_from_plonemeeting?itemUID=${item/UID}&templateId=${podTemplate/id}__format__${format/format}&templateFilename=${podTemplate/id}&templateFormat=${format/format}">
-                           <img src="#" tal:attributes="src string:${portal_url}/++resource++imio.pm.wsclient.images/${format/format}.png">
+                           <tal:icon replace="structure python: icons.tag(view.format_icon(format['format']))" />
                            <span tal:content="podTemplate/title"/>
                          </a>&nbsp;
                        </tal:while>

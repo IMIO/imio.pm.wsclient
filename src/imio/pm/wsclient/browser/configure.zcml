@@ -15,8 +15,8 @@
         />
 
     <adapter
-        for="Products.ATContentTypes.interfaces.file.IATFile"
-        factory=".annexes.ATRawReadFile"
+        for="plone.app.contenttypes.interfaces.IFile"
+        factory=".annexes.FileRawReadFile"
         provides="zope.filerepresentation.interfaces.IRawReadFile"
     />
 
@@ -46,15 +46,6 @@
         class=".forms.SendToPloneMeetingWrapper"
         permission="ws.client.Send"
         />
-
-    <!-- define a specific template for rendering ContentProviders in z3c.form until it is in plone.app.z3cform... -->
-    <!-- browser:page
-        name="ploneform-render-widget"
-        for="zope.contentprovider.interfaces.IContentProvider"
-        template="templates/contentprovider-widget.pt"
-        layer="plone.app.z3cform.interfaces.IPloneFormLayer"
-        permission="zope.Public"
-        /-->
 
     <!-- View that generates a document of an item -->
     <browser:page
@@ -126,18 +117,11 @@
       name="imio.pm.wsclient.annexes_for_user_vocabulary"
     />
 
-    <!-- Resource directory for images -->
+    <!-- send_to_plonemeeting.png: background of the send button in plonetheme.imioapps (plonemeetingskin.css) -->
     <browser:resourceDirectory
         name="imio.pm.wsclient.images"
         layer="imio.pm.wsclient.interfaces.IWS4PMClientLayer"
         directory="images"
-    />
-
-    <!-- Resource directory for js -->
-    <browser:resourceDirectory
-        name="imio.pm.wsclient.javascripts"
-        layer="imio.pm.wsclient.interfaces.IWS4PMClientLayer"
-        directory="javascripts"
     />
 
 </configure>

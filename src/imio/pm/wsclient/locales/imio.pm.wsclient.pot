@@ -278,6 +278,10 @@ msgstr ""
 msgid "Unable to display informations about the potentially linked item in PloneMeeting because there was an error evaluating the TAL expression '${expr}' for the field '${field_name}'! The error was : '${error}'.  Please contact system administrator."
 msgstr ""
 
+#: ../configure.zcml:38
+msgid "Uninstalls the Webservices Client for PloneMeeting"
+msgstr ""
+
 #: ../browser/settings.py:135
 msgid "User ids mappings"
 msgstr ""
@@ -297,6 +301,10 @@ msgstr ""
 
 #: ../configure.zcml:29
 msgid "Webservices Client for PloneMeeting"
+msgstr ""
+
+#: ../configure.zcml:38
+msgid "Webservices Client for PloneMeeting (uninstall)"
 msgstr ""
 
 #: ../testing.zcml:15

@@ -1,13 +1,10 @@
 <configure
     xmlns="http://namespaces.zope.org/zope"
-    xmlns:five="http://namespaces.zope.org/five"
     xmlns:genericsetup="http://namespaces.zope.org/genericsetup"
-    xmlns:zcml="http://namespaces.zope.org/zcml"
     xmlns:i18n="http://namespaces.zope.org/i18n"
     i18n_domain="imio.pm.wsclient">
 
     <i18n:registerTranslations directory="locales" />
-    <five:registerPackage package="." initialize=".initialize" />
 
     <permission
       id="ws.client.Access"
@@ -28,39 +25,18 @@
       provides="Products.GenericSetup.interfaces.EXTENSION"
     />
 
-    <genericsetup:upgradeDepends
-      source="*"
-      destination="1.13"
-      title="Upgrade to 1.13"
-      profile="imio.pm.wsclient:default"
-      import_steps="plone.app.registry"
-      />
+    <genericsetup:registerProfile
+      name="uninstall"
+      title="Webservices Client for PloneMeeting (uninstall)"
+      directory="profiles/uninstall"
+      description="Uninstalls the Webservices Client for PloneMeeting"
+      provides="Products.GenericSetup.interfaces.EXTENSION"
+      post_handler=".setuphandlers.uninstall"
+    />
 
-    <genericsetup:upgradeStep
-      title="Upgrade to 200"
-      description="urban upgrade step"
-      source="*"
-      destination="200"
-      handler=".upgrade.upgrade_to_200"
-      profile="imio.pm.wsclient:default"
-      />
-
-    <genericsetup:upgradeStep
-      title="Upgrade JS resources"
-      description=""
-      source="200"
-      destination="201"
-      handler=".upgrade.upgrade_js_ressources"
-      profile="imio.pm.wsclient:default"
-      />
-
-    <genericsetup:upgradeStep
-      title="Add new settings in registry"
-      description=""
-      source="201"
-      destination="202"
-      handler=".upgrade.add_new_settings_in_registry"
-      profile="imio.pm.wsclient:default"
-      />
+    <utility
+      factory=".setuphandlers.HiddenProfiles"
+      name="imio.pm.wsclient"
+    />
 
 </configure>
