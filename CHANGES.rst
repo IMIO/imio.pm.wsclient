@@ -17,6 +17,8 @@ Changelog
   [chris-adam]
 - Added the uninstall profile: browser layer, control panel, registry records, permissions and generated actions.
   [chris-adam]
+- Removed what only served Plone versions below 6.2, upgrade steps included: the profile version is now 1000.
+  [chris-adam]
 
 
 2.0.8 (2026-11-13)
