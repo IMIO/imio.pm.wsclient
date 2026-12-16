@@ -26,9 +26,10 @@ class TestPloneMeetingInfosViewlet(WS4PMClientTestCase):
         return viewlet
 
     def test_update(self):
-        self.assertEqual(
-            self.viewlet().ws4pmSettings.settings().pm_url, self.settings.pm_url
-        )
+        viewlet = self.viewlet()
+        self.assertEqual(viewlet.ws4pmSettings.settings().pm_url, self.settings.pm_url)
+        # what Plone's ViewletBase sets is kept
+        self.assertEqual(viewlet.site_url, self.portal.absolute_url())
 
     def test_available(self):
         # not sent: not displayed

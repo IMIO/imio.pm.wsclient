@@ -96,14 +96,15 @@ class TestWS4PMClientSettingsEditForm(WS4PMClientTestCase):
         )
 
     def test_handleCancel(self):
-        edit_form = self.edit_form(
+        self.edit_form(
             **{"form.widgets.pm_timeout": u"20", "form.buttons.cancel": u"Cancel"}
         )
         self.assertEqual(self.settings.pm_timeout, 10)
         self.assertEqual(self.messages(), [u"Edit cancelled"])
+        # back to the Plone 6 control panel of the site
         self.assertEqual(
             self.request.response.getHeader("location"),
-            "{0}/{1}".format(self.portal.absolute_url(), edit_form.control_panel_view),
+            self.portal.absolute_url() + "/@@overview-controlpanel",
         )
 
 

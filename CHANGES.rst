@@ -11,6 +11,8 @@ Changelog
   [chris-adam]
 - Dropped support for Python 3.10.
   [chris-adam]
+- Rebased the overrides of Plone code on Plone 6.2 (settings form, viewlet, content provider).
+  [chris-adam]
 
 
 2.0.8 (2026-11-13)

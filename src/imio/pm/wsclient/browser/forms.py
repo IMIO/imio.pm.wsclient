@@ -92,10 +92,6 @@ class DisplayDataToSendProvider(ContentProviderBase):
 
     template = ViewPageTemplateFile("templates/display_data_to_send.pt")
 
-    def __init__(self, context, request, view):
-        super(DisplayDataToSendProvider, self).__init__(context, request, view)
-        self.__parent__ = view
-
     def getDisplayableData(self):
         """
         Returns data to be displayed in the resume form

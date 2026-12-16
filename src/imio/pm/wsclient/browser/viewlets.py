@@ -21,9 +21,7 @@ class PloneMeetingInfosViewlet(ViewletBase):
     index = ViewPageTemplateFile("templates/plonemeeting_infos.pt")
 
     def update(self):
-        self.portal_state = getMultiAdapter(
-            (self.context, self.request), name=u"plone_portal_state"
-        )
+        super(PloneMeetingInfosViewlet, self).update()
         self.ws4pmSettings = getMultiAdapter(
             (self.portal_state.portal(), self.request), name="ws4pmclient-settings"
         )

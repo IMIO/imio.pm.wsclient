@@ -232,9 +232,6 @@ class WS4PMClientSettingsEditForm(RegistryEditForm):
                 self.fields.get("generated_actions").mode = "input"
                 self.fields.get("field_mappings").mode = "input"
 
-    def updateWidgets(self):
-        super(WS4PMClientSettingsEditForm, self).updateWidgets()
-
     @button.buttonAndHandler(_("Save"), name=None)
     def handleSave(self, action):
         data, errors = self.extractData()
@@ -250,7 +247,7 @@ class WS4PMClientSettingsEditForm(RegistryEditForm):
     def handleCancel(self, action):
         IStatusMessage(self.request).addStatusMessage(_(u"Edit cancelled"), "info")
         self.request.response.redirect(
-            "%s/%s" % (self.context.absolute_url(), self.control_panel_view)
+            "%s/%s" % (getSite().absolute_url(), self.control_panel_view)
         )
 
 
