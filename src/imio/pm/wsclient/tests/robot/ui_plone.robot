@@ -1,7 +1,5 @@
 *** Settings ***
-Documentation  Plone 6 Classic UI keywords.
-...            Selectors checked on Plone 6.1 (collective.contact.contactlist).
-...            Click the modal button: NOT CHECKED YET (imio.pm.wsclient phase 3).
+Documentation  Plone Classic UI keywords (selectors of Plone 6.2).
 Resource  plone/app/robotframework/selenium.robot
 Resource  plone/app/robotframework/keywords.robot
 Library  Remote  ${PLONE_URL}/RobotRemote
@@ -61,7 +59,7 @@ Modal element
     [Documentation]  Locator of the element with this id inside the modal
     ...              (an argument starting with # would be a robot comment)
     [Arguments]  ${id}
-    [Return]  ${MODAL} [id="${id}"]
+    RETURN  ${MODAL} [id="${id}"]
 
 Save the modal
     Click button  css=.modal-footer #form-buttons-save
