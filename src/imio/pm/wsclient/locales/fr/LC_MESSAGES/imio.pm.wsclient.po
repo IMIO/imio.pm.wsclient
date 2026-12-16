@@ -317,6 +317,10 @@ msgstr "Impossible de se connecter à iA.Delib!  Le message d'erreur est : ${err
 msgid "Unable to display informations about the potentially linked item in PloneMeeting because there was an error evaluating the TAL expression '${expr}' for the field '${field_name}'! The error was : '${error}'.  Please contact system administrator."
 msgstr "Impossible de montrer le viewlet affichant les informations liées dans PloneMeeting car il y a une erreur dans l'expression TAL liée à la condition d'affichage du viewlet.  Contactez votre administrateur système!"
 
+#: ../configure.zcml:38
+msgid "Uninstalls the Webservices Client for PloneMeeting"
+msgstr "Uninstalls the Webservices Client for PloneMeeting"
+
 #. Default: "User ids mappings"
 #: ../browser/settings.py:135
 msgid "User ids mappings"
@@ -340,6 +344,10 @@ msgstr "Client webservices iA.Delib"
 #: ../configure.zcml:29
 msgid "Webservices Client for PloneMeeting"
 msgstr "Webservices Client for PloneMeeting"
+
+#: ../configure.zcml:38
+msgid "Webservices Client for PloneMeeting (uninstall)"
+msgstr "Webservices Client for PloneMeeting (uninstall)"
 
 #: ../testing.zcml:15
 msgid "Webservices Client for PloneMeeting testing profile"

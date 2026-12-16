@@ -28,4 +28,18 @@
       provides="Products.GenericSetup.interfaces.EXTENSION"
     />
 
+    <genericsetup:registerProfile
+      name="uninstall"
+      title="Webservices Client for PloneMeeting (uninstall)"
+      directory="profiles/uninstall"
+      description="Uninstalls the Webservices Client for PloneMeeting"
+      provides="Products.GenericSetup.interfaces.EXTENSION"
+      post_handler=".setuphandlers.uninstall"
+    />
+
+    <utility
+      factory=".setuphandlers.HiddenProfiles"
+      name="imio.pm.wsclient"
+    />
+
 </configure>

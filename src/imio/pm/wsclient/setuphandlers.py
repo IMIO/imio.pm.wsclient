@@ -1,27 +1,24 @@
 # -*- coding: utf-8 -*-
-#
-# File: setuphandlers.py
-#
-# Copyright (c) 2013 by Imio
-#
-# GNU General Public License (GPL)
-#
-
-import logging
+from imio.pm.wsclient.config import ACTION_SUFFIX
+from plone import api
+from plone.base.interfaces import INonInstallable
+from zope.interface import implementer
 
 
-logger = logging.getLogger("imio.pm.wsclient: setuphandlers")
-
-__author__ = """Gauthier Bastien <gauthier@imio.be>"""
-__docformat__ = "plaintext"
-
-
-def isNotImioPmWsClientProfile(context):
-    return context.readDataFile("imio_pm_wsclient_marker.txt") is None
+@implementer(INonInstallable)
+class HiddenProfiles:
+    def getNonInstallableProfiles(self):
+        """Hide the uninstall profile from the site creation and the add-ons control panel."""
+        return ["imio.pm.wsclient:uninstall"]
 
 
-def postInstall(context):
-    """Called as at the end of the setup process."""
-    # the right place for your custom code
-    if isNotImioPmWsClientProfile(context):
-        return
+def uninstall(context):
+    """Remove the generated actions (the sent elements keep their annotation)."""
+    object_buttons = api.portal.get_tool("portal_actions").object_buttons
+    object_buttons.manage_delObjects(
+        [
+            action_id
+            for action_id in object_buttons.objectIds()
+            if action_id.startswith(ACTION_SUFFIX)
+        ]
+    )

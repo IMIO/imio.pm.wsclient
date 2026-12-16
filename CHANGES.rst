@@ -15,6 +15,8 @@ Changelog
   [chris-adam]
 - Replaced the image icons with Plone 6 icons (`@@iconresolver`): send actions, annexes and documents of the viewlet.
   [chris-adam]
+- Added the uninstall profile: browser layer, control panel, registry records, permissions and generated actions.
+  [chris-adam]
 
 
 2.0.8 (2026-11-13)

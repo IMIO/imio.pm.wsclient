@@ -1,8 +1,11 @@
 # -*- coding: utf-8 -*-
-"""Installation of the default profile (F1, F13)."""
+"""Default and uninstall profiles (F1)."""
 from imio.pm.wsclient.browser.settings import IWS4PMClientSettings
+from imio.pm.wsclient.config import ACTION_SUFFIX
 from imio.pm.wsclient.interfaces import IWS4PMClientLayer
 from imio.pm.wsclient.testing import WS4PMClientTestCase
+from plone.base.interfaces import INonInstallable
+from plone.base.utils import get_installer
 from plone.browserlayer.utils import registered_layers
 from plone.registry.interfaces import IRegistry
 from zope.component import getUtility
@@ -44,11 +47,47 @@ class TestInstall(WS4PMClientTestCase):
             ]
             self.assertEqual(sorted(roles), ["Manager", "Member"])
 
-    def test_postInstall(self):
-        # the import step of the default profile does nothing
-        result = self.portal.portal_setup.runImportStepFromProfile(
-            "profile-imio.pm.wsclient:default",
-            "imio.pm.wsclient-postInstall",
-            run_dependencies=False,
+    def test_hidden_profiles(self):
+        hidden = getUtility(INonInstallable, name="imio.pm.wsclient")
+        self.assertEqual(
+            hidden.getNonInstallableProfiles(), ["imio.pm.wsclient:uninstall"]
         )
-        self.assertEqual(result["steps"], ["imio.pm.wsclient-postInstall"])
+
+
+class TestUninstall(WS4PMClientTestCase):
+    def generated_actions(self):
+        return [
+            action_id
+            for action_id in self.portal.portal_actions.object_buttons.objectIds()
+            if action_id.startswith(ACTION_SUFFIX)
+        ]
+
+    def test_uninstall(self):
+        installer = get_installer(self.portal, self.request)
+        self.assertTrue(installer.is_product_installed("imio.pm.wsclient"))
+        self.assertEqual(len(self.generated_actions()), 2)
+        installer.uninstall_product("imio.pm.wsclient")
+        self.assertFalse(installer.is_product_installed("imio.pm.wsclient"))
+        # browserlayer.xml
+        self.assertNotIn(IWS4PMClientLayer, registered_layers())
+        # controlpanel.xml
+        self.assertNotIn(
+            "ws4pmclientsettings",
+            [action.id for action in self.portal.portal_controlpanel.listActions()],
+        )
+        # registry.xml
+        prefix = IWS4PMClientSettings.__identifier__
+        self.assertEqual(
+            [key for key in getUtility(IRegistry).records if key.startswith(prefix)],
+            [],
+        )
+        # rolemap.xml: no more Member, Manager is the default of a permission
+        for permission in ("WS Client Access", "WS Client Send"):
+            roles = [
+                role["name"]
+                for role in self.portal.rolesOfPermission(permission)
+                if role["selected"]
+            ]
+            self.assertEqual(roles, ["Manager"])
+        # the actions generated from the settings
+        self.assertEqual(self.generated_actions(), [])
