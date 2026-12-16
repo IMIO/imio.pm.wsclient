@@ -44,13 +44,6 @@ class TestInstall(WS4PMClientTestCase):
             ]
             self.assertEqual(sorted(roles), ["Manager", "Member"])
 
-    def test_resources(self):
-        self.assertTrue(
-            self.portal.restrictedTraverse(
-                "++resource++imio.pm.wsclient.images/send_to_plonemeeting.png"
-            )
-        )
-
     def test_postInstall(self):
         # the import step of the default profile does nothing
         result = self.portal.portal_setup.runImportStepFromProfile(

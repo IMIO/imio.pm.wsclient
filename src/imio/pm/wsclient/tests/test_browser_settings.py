@@ -817,10 +817,8 @@ class TestSettings(WS4PMClientTestCase):
             "string:${object_url}/@@send_to_plonemeeting_form"
             "?meetingConfigId=plonegov-assembly",
         )
-        self.assertEqual(
-            action.icon_expr,
-            "string:${portal_url}/++resource++imio.pm.wsclient.images/send_to_plonemeeting.png",
-        )
+        # a Plone 6 icon name, for @@iconresolver
+        self.assertEqual(action.icon_expr, "string:send")
         self.assertEqual(action.permissions, ("View",))
         self.assertTrue(action.visible)
         # Plone 6 opens it in a modal

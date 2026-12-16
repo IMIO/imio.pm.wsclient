@@ -13,6 +13,8 @@ Changelog
   [chris-adam]
 - Rebased the overrides of Plone code on Plone 6.2 (settings form, viewlet, content provider).
   [chris-adam]
+- Replaced the image icons with Plone 6 icons (`@@iconresolver`): send actions, annexes and documents of the viewlet.
+  [chris-adam]
 
 
 2.0.8 (2026-11-13)

@@ -184,6 +184,16 @@ class TestPloneMeetingInfosViewlet(WS4PMClientTestCase):
             viewlet.displayMeetingDate("2013-06-10 (15:30)"), u"2013-06-10 (15:30)"
         )
 
+    def test_format_icon(self):
+        viewlet = self.viewlet()
+        self.assertEqual(viewlet.format_icon("pdf"), "mimetype-application/pdf")
+        self.assertEqual(
+            viewlet.format_icon("odt"),
+            "mimetype-application/vnd.oasis.opendocument.text",
+        )
+        # unknown format: the generic file icon
+        self.assertEqual(viewlet.format_icon("unknown"), "mimetype-application")
+
     def test_render(self):
         # not sent: nothing
         self.assertEqual(self.viewlet().render().strip(), u"")
@@ -213,6 +223,10 @@ class TestPloneMeetingInfosViewlet(WS4PMClientTestCase):
             ),
             html,
         )
+        # Plone 6 icons: the annex and the document format
+        self.assertIn(u"bi-paperclip", html)
+        self.assertIn(u"bi-file-earmark-richtext", html)
+        self.assertNotIn(u"<img", html)
         # an error message
         self.settings.pm_url = u"http://wrong/url"
         self.clean_memoize()

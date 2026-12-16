@@ -11,6 +11,7 @@ The generated actions are in the Actions menu
     The content action is available  plonemeeting_wsclient_action_1
     Element should contain  css=[id="plone-contentmenu-actions-plonemeeting_wsclient_action_1"]  Send to PloneMeeting assembly
     Element should contain  css=[id="plone-contentmenu-actions-plonemeeting_wsclient_action_2"]  Send to PloneGov assembly
+    Page should contain element  css=[id="plone-contentmenu-actions-plonemeeting_wsclient_action_1"] svg.bi-send
 
 Send the element from the send form
     A document

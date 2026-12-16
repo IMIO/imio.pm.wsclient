@@ -117,11 +117,4 @@
       name="imio.pm.wsclient.annexes_for_user_vocabulary"
     />
 
-    <!-- Resource directory for images -->
-    <browser:resourceDirectory
-        name="imio.pm.wsclient.images"
-        layer="imio.pm.wsclient.interfaces.IWS4PMClientLayer"
-        directory="images"
-    />
-
 </configure>

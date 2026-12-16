@@ -185,3 +185,10 @@ class PloneMeetingInfosViewlet(ViewletBase):
         if not meeting_date:
             return "-"
         return meeting_date
+
+    def format_icon(self, output_format):
+        """Plone icon name of a document format (odt, pdf...)."""
+        mimetype = self.portal_state.portal().mimetypes_registry.lookupExtension(
+            output_format
+        )
+        return "mimetype-%s" % (mimetype.normalized() if mimetype else "application")
